@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Postman's Par Academy — Master Your Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================
+       RESET & BASE
+    ========================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:           #C8102E;
+      --red-dark:      #a00d24;
+      --red-light:     #e8102e;
+      --white:         #FFFFFF;
+      --black:         #1a1a1a;
+      --charcoal:      #222222;
+      --charcoal-mid:  #2e2e2e;
+      --charcoal-light:#3a3a3a;
+      --gold:          #C9A84C;
+      --gold-light:    #dfc06a;
+      --green-dark:    #0d2b1a;
+      --green-mid:     #1a3d28;
+      --grey-text:     #888;
+      --font-sans:     'Inter', sans-serif;
+      --font-serif:    'Playfair Display', serif;
+      --nav-height:    72px;
+      --transition:    0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow-sm:     0 2px 8px rgba(0,0,0,0.18);
+      --shadow-md:     0 8px 32px rgba(0,0,0,0.28);
+      --shadow-lg:     0 20px 60px rgba(0,0,0,0.40);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: var(--font-sans); background: var(--black); color: var(--white); line-height: 1.6; overflow-x: hidden; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    ul { list-style: none; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+    /* =========================================
+       NAVIGATION
+    ========================================= */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: var(--nav-height);
+      background: var(--black);
+      display: flex; align-items: center;
+      padding: 0 5%;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(26,26,26,0.97);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+      backdrop-filter: blur(12px);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; max-width: 1400px; margin: 0 auto;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo-icon { width: 36px; height: 36px; flex-shrink: 0; }
+    .nav-logo-icon svg { width: 100%; height: 100%; }
+    .nav-logo-text { display: flex; flex-direction: column; line-height: 1; }
+    .nav-logo-text .brand-name {
+      font-family: var(--font-serif); font-weight: 700; font-size: 1rem;
+      color: var(--white); letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .nav-logo-text .brand-sub {
+      font-size: 0.6rem; color: var(--gold); letter-spacing: 0.25em;
+      text-transform: uppercase; font-weight: 500; margin-top: 2px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 36px; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75); font-size: 0.8rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      position: relative; transition: color var(--transition);
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px; background: var(--gold);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: var(--gold); }
+    .nav-links a.active::after { width: 100%; background: var(--gold); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; width: 28px;
+      padding: 4px; cursor: pointer; background: none; border: none;
+    }
+    .hamburger span {
+      display: block; height: 2px; background: var(--white);
+      border-radius: 2px; transition: all var(--transition);
+      transform-origin: center;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none; position: fixed; top: var(--nav-height); left: 0; right: 0;
+      background: var(--charcoal); padding: 32px 5%; z-index: 999;
+      transform: translateY(-8px); opacity: 0;
+      transition: transform var(--transition), opacity var(--transition);
+      pointer-events: none;
+    }
+    .mobile-menu.open { transform: translateY(0); opacity: 1; pointer-events: all; }
+    .mobile-menu a {
+      display: block; color: rgba(255,255,255,0.8); font-size: 0.9rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase; padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover, .mobile-menu a.active { color: var(--gold); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: block; }
+    }
+
+    /* =========================================
+       BUTTONS
+    ========================================= */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--red); color: var(--white);
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; padding: 16px 36px;
+      border-radius: 2px;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .btn-primary:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(200,16,46,0.4);
+    }
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gold); color: var(--black);
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; padding: 16px 36px;
+      border-radius: 2px;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(201,168,76,0.4);
+    }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(255,255,255,0.3); color: var(--white);
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; padding: 15px 35px;
+      border-radius: 2px; background: transparent;
+      transition: border-color var(--transition), color var(--transition), transform var(--transition);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold); color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       SCROLL REVEAL
+    ========================================= */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.delay-1 { transition-delay: 0.1s; }
+    .reveal.delay-2 { transition-delay: 0.2s; }
+    .reveal.delay-3 { transition-delay: 0.3s; }
+    .reveal.delay-4 { transition-delay: 0.4s; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* =========================================
+       SECTION LABELS & HEADINGS
+    ========================================= */
+    .section-label {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; color: var(--white); line-height: 1.15; margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1rem; color: rgba(255,255,255,0.55); max-width: 560px; line-height: 1.7;
+    }
+    .section-header { text-align: center; margin-bottom: 64px; }
+    .section-header .section-sub { margin: 0 auto; }
+
+    /* =========================================
+       HERO
+    ========================================= */
+    #hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      background: var(--black);
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 60%, rgba(13,43,26,0.85) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 20%, rgba(200,16,46,0.12) 0%, transparent 60%),
+        linear-gradient(160deg, #0d2b1a 0%, #1a1a1a 40%, #0a0a0a 100%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 75%);
+    }
+    .hero-content {
+      position: relative; z-index: 2; text-align: center;
+      padding: 0 5%; max-width: 900px;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.3); border-radius: 100px;
+      padding: 8px 20px; margin-bottom: 32px;
+    }
+    .hero-eyebrow-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold); flex-shrink: 0;
+      box-shadow: 0 0 8px var(--gold);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.7); }
+    }
+    .hero-title {
+      font-family: var(--font-serif); font-size: clamp(2.6rem, 6vw, 4.8rem);
+      font-weight: 700; line-height: 1.08; color: var(--white);
+      margin-bottom: 24px; letter-spacing: -0.01em;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-tagline {
+      font-size: clamp(1rem, 2vw, 1.25rem); color: rgba(255,255,255,0.6);
+      margin-bottom: 48px; font-weight: 300; letter-spacing: 0.02em;
+    }
+    .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .hero-scroll {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.3); font-size: 0.65rem; letter-spacing: 0.2em;
+      text-transform: uppercase; z-index: 2;
+    }
+    .hero-scroll-line {
+      width: 1px; height: 48px; background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scroll-line 2s ease-in-out infinite;
+    }
+    @keyframes scroll-line {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+    .hero-stats {
+      position: absolute; bottom: 100px; left: 5%; z-index: 2;
+      display: flex; gap: 48px;
+    }
+    .hero-stat { text-align: left; }
+    .hero-stat-num {
+      font-family: var(--font-serif); font-size: 2rem; font-weight: 700;
+      color: var(--white); line-height: 1;
+    }
+    .hero-stat-num span { color: var(--gold); }
+    .hero-stat-label { font-size: 0.7rem; color: rgba(255,255,255,0.4); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 4px; }
+
+    @media (max-width: 768px) {
+      .hero-stats { display: none; }
+    }
+
+    /* =========================================
+       PRICING
+    ========================================= */
+    #pricing {
+      padding: 120px 5%;
+      background: var(--black);
+    }
+    .pricing-toggle {
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+      margin-bottom: 64px;
+    }
+    .toggle-label {
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: rgba(255,255,255,0.5);
+      transition: color var(--transition);
+    }
+    .toggle-label.active { color: var(--white); }
+    .toggle-switch {
+      position: relative; width: 56px; height: 28px;
+      background: var(--charcoal-light); border-radius: 14px;
+      cursor: pointer; transition: background var(--transition);
+    }
+    .toggle-switch.annual { background: var(--red); }
+    .toggle-knob {
+      position: absolute; top: 4px; left: 4px;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--white);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .toggle-switch.annual .toggle-knob {
+      transform: translateX(28px);
+      box-shadow: 0 2px 8px rgba(200,16,46,0.4);
+    }
+    .save-badge {
+      background: var(--green-mid); color: #4ade80;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 100px;
+      border: 1px solid rgba(74,222,128,0.3);
+      opacity: 0; transform: scale(0.8);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    .save-badge.visible { opacity: 1; transform: scale(1); }
+
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; max-width: 1100px; margin: 0 auto;
+    }
+    @media (max-width: 900px) {
+      .pricing-grid { grid-template-columns: 1fr; max-width: 480px; }
+    }
+
+    .pricing-card {
+      position: relative;
+      background: var(--charcoal);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 4px;
+      padding: 40px 32px;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      overflow: hidden;
+    }
+    .pricing-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      transition: background var(--transition);
+    }
+    .pricing-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .pricing-card.popular {
+      background: linear-gradient(160deg, #2a1a1e 0%, var(--charcoal) 60%);
+      border-color: rgba(200,16,46,0.4);
+    }
+    .pricing-card.popular::before {
+      background: linear-gradient(90deg, var(--red-dark), var(--red), var(--red-dark));
+    }
+    .popular-badge {
+      position: absolute; top: 20px; right: 20px;
+      background: var(--red); color: var(--white);
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; padding: 5px 12px; border-radius: 2px;
+    }
+    .pricing-tier {
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 8px;
+    }
+    .pricing-name {
+      font-family: var(--font-serif); font-size: 1.7rem; font-weight: 700;
+      color: var(--white); margin-bottom: 24px; line-height: 1.2;
+    }
+    .pricing-price {
+      margin-bottom: 8px;
+    }
+    .price-amount {
+      font-family: var(--font-serif); font-size: 2.8rem; font-weight: 700; color: var(--white);
+    }
+    .price-currency { font-size: 1.4rem; vertical-align: super; color: var(--gold); }
+    .price-period { font-size: 0.8rem; color: var(--grey-text); margin-left: 4px; }
+    .price-annual-note {
+      font-size: 0.75rem; color: rgba(255,255,255,0.35); margin-bottom: 28px;
+      min-height: 20px; transition: opacity var(--transition);
+    }
+    .pricing-divider {
+      height: 1px; background: rgba(255,255,255,0.08); margin-bottom: 28px;
+    }
+    .pricing-features { margin-bottom: 36px; }
+    .pricing-features li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 0.88rem; color: rgba(255,255,255,0.7);
+      padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+      line-height: 1.5;
+    }
+    .pricing-features li:last-child { border-bottom: none; }
+    .feature-check {
+      width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px;
+      background: rgba(201,168,76,0.12); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .feature-check svg { width: 10px; height: 10px; stroke: var(--gold); fill: none; stroke-width: 2.5; }
+    .pricing-card.popular .feature-check {
+      background: rgba(200,16,46,0.15);
+    }
+    .pricing-card.popular .feature-check svg { stroke: #ff6b6b; }
+    .pricing-card .btn-primary { width: 100%; justify-content: center; }
+    .pricing-card .btn-outline { width: 100%; justify-content: center; }
+
+    /* =========================================
+       COACHING TIERS PREVIEW
+    ========================================= */
+    #tiers {
+      padding: 120px 5%;
+      background: var(--charcoal);
+    }
+    .tiers-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px; max-width: 1200px; margin: 0 auto;
+    }
+    @media (max-width: 900px) {
+      .tiers-grid { grid-template-columns: 1fr; }
+    }
+    .tier-col {
+      background: var(--black);
+      padding: 48px 40px;
+      position: relative; overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .tier-col:hover {
+      transform: translateY(-4px);
+      z-index: 2; box-shadow: var(--shadow-lg);
+    }
+    .tier-col::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    }
+    .tier-col.beginner::before { background: linear-gradient(90deg, #4ade80, #22c55e); }
+    .tier-col.intermediate::before { background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+    .tier-col.advanced::before { background: linear-gradient(90deg, var(--red), var(--red-light)); }
+    .tier-icon {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+    }
+    .tier-col.beginner .tier-icon { background: rgba(74,222,128,0.1); }
+    .tier-col.intermediate .tier-icon { background: rgba(201,168,76,0.1); }
+    .tier-col.advanced .tier-icon { background: rgba(200,16,46,0.1); }
+    .tier-icon svg { width: 28px; height: 28px; }
+    .tier-col.beginner .tier-icon svg { stroke: #4ade80; }
+    .tier-col.intermediate .tier-icon svg { stroke: var(--gold); }
+    .tier-col.advanced .tier-icon svg { stroke: var(--red); }
+    .tier-label {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.25em;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .tier-col.beginner .tier-label { color: #4ade80; }
+    .tier-col.intermediate .tier-label { color: var(--gold); }
+    .tier-col.advanced .tier-label { color: var(--red); }
+    .tier-name {
+      font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700;
+      color: var(--white); margin-bottom: 24px;
+    }
+    .tier-items { display: flex; flex-direction: column; gap: 0; }
+    .tier-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .tier-item:last-child { border-bottom: none; }
+    .tier-item-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+    .tier-item-text { flex: 1; }
+    .tier-item-title { font-size: 0.9rem; font-weight: 600; color: var(--white); margin-bottom: 2px; }
+    .tier-item-desc { font-size: 0.78rem; color: var(--grey-text); line-height: 1.5; }
+
+    /* =========================================
+       SAMPLE LESSONS
+    ========================================= */
+    #lessons {
+      padding: 120px 5%;
+      background: var(--black);
+    }
+    .lessons-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; max-width: 1200px; margin: 0 auto;
+    }
+    @media (max-width: 900px) {
+      .lessons-grid { grid-template-columns: 1fr; max-width: 480px; }
+    }
+    .lesson-card {
+      background: var(--charcoal);
+      border-radius: 4px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: transform var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+    }
+    .lesson-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .lesson-thumb {
+      position: relative; aspect-ratio: 16/9;
+      background: linear-gradient(135deg, #0d2b1a 0%, #1a1a1a 50%, #1a0a10 100%);
+      overflow: hidden;
+    }
+    .thumb-bg-pattern {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+    .thumb-play {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 60px; height: 60px; border-radius: 50%;
+      background: rgba(255,255,255,0.12); backdrop-filter: blur(8px);
+      border: 2px solid rgba(255,255,255,0.25);
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .lesson-card:hover .thumb-play {
+      background: rgba(200,16,46,0.8);
+      transform: translate(-50%, -50%) scale(1.1);
+      border-color: var(--red);
+    }
+    .thumb-play svg { width: 22px; height: 22px; fill: var(--white); margin-left: 3px; }
+    .thumb-lock-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0); backdrop-filter: blur(0px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; transition: background var(--transition), backdrop-filter var(--transition);
+    }
+    .lesson-card:hover .thumb-lock-overlay {
+      background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+    }
+    .lock-icon {
+      opacity: 0; transform: translateY(8px);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    .lesson-card:hover .lock-icon { opacity: 1; transform: translateY(0); }
+    .lock-icon svg { width: 28px; height: 28px; stroke: var(--white); fill: none; stroke-width: 1.5; }
+    .unlock-text {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--white);
+      opacity: 0; transform: translateY(8px);
+      transition: opacity var(--transition) 0.05s, transform var(--transition) 0.05s;
+    }
+    .lesson-card:hover .unlock-text { opacity: 1; transform: translateY(0); }
+    .thumb-tier-badge {
+      position: absolute; top: 12px; left: 12px;
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 2px;
+    }
+    .badge-beginner { background: rgba(74,222,128,0.2); color: #4ade80; border: 1px solid rgba(74,222,128,0.3); }
+    .badge-intermediate { background: rgba(201,168,76,0.2); color: var(--gold); border: 1px solid rgba(201,168,76,0.3); }
+    .badge-advanced { background: rgba(200,16,46,0.2); color: #ff6b6b; border: 1px solid rgba(200,16,46,0.3); }
+    .thumb-duration {
+      position: absolute; bottom: 10px; right: 12px;
+      background: rgba(0,0,0,0.7); color: rgba(255,255,255,0.8);
+      font-size: 0.7rem; font-weight: 600; padding: 3px 8px; border-radius: 2px;
+    }
+    .lesson-body { padding: 20px 24px 24px; }
+    .lesson-title {
+      font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700;
+      color: var(--white); margin-bottom: 8px; line-height: 1.3;
+    }
+    .lesson-meta { display: flex; align-items: center; justify-content: space-between; }
+    .lesson-meta-text { font-size: 0.78rem; color: var(--grey-text); }
+    .lesson-unlock-btn {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--red);
+      display: flex; align-items: center; gap: 6px;
+      transition: color var(--transition);
+    }
+    .lesson-unlock-btn:hover { color: var(--red-light); }
+    .lesson-unlock-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    /* =========================================
+       DASHBOARD PREVIEW
+    ========================================= */
+    #dashboard {
+      padding: 120px 5%;
+      background: var(--charcoal);
+      overflow: hidden;
+    }
+    .dashboard-wrapper {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .dashboard-wrapper { grid-template-columns: 1fr; gap: 48px; }
+    }
+    .dashboard-mockup {
+      background: var(--black);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+      position: relative;
+    }
+    .mockup-bar {
+      background: var(--charcoal);
+      padding: 12px 16px; display: flex; align-items: center; gap: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .mockup-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .mockup-dot:nth-child(1) { background: #ff5f57; }
+    .mockup-dot:nth-child(2) { background: #febc2e; }
+    .mockup-dot:nth-child(3) { background: #28c840; }
+    .mockup-title { font-size: 0.72rem; color: rgba(255,255,255,0.3); margin-left: auto; letter-spacing: 0.1em; }
+    .mockup-body { padding: 24px; }
+
+    /* Dashboard stats row */
+    .dash-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px;
+    }
+    .dash-stat {
+      background: var(--charcoal); border-radius: 6px; padding: 14px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .dash-stat-label { font-size: 0.62rem; color: var(--grey-text); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+    .dash-stat-val { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; color: var(--white); }
+    .dash-stat-val .dash-unit { font-size: 0.8rem; color: var(--gold); font-family: var(--font-sans); }
+
+    /* Progress */
+    .dash-section { margin-bottom: 20px; }
+    .dash-section-title { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--grey-text); margin-bottom: 10px; }
+    .progress-bar-wrap { background: rgba(255,255,255,0.07); border-radius: 100px; height: 8px; overflow: hidden; }
+    .progress-bar-fill {
+      height: 100%; border-radius: 100px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      width: 24%;
+      position: relative;
+    }
+    .progress-bar-fill::after {
+      content: ''; position: absolute; right: 0; top: 50%;
+      transform: translateY(-50%);
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 8px var(--gold);
+    }
+    .progress-labels { display: flex; justify-content: space-between; margin-top: 8px; }
+    .progress-label { font-size: 0.7rem; color: var(--grey-text); }
+    .progress-label.current { color: var(--gold); font-weight: 600; }
+
+    /* Next lesson */
+    .next-lesson-card {
+      background: linear-gradient(135deg, rgba(13,43,26,0.8), rgba(26,26,26,0.9));
+      border: 1px solid rgba(74,222,128,0.15); border-radius: 6px;
+      padding: 14px; display: flex; align-items: center; gap: 14px;
+      margin-bottom: 16px;
+    }
+    .next-lesson-thumb {
+      width: 54px; height: 40px; border-radius: 4px; flex-shrink: 0;
+      background: linear-gradient(135deg, #0d2b1a, #1a3a26);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .next-lesson-thumb svg { width: 16px; height: 16px; fill: rgba(74,222,128,0.6); }
+    .next-lesson-info { flex: 1; }
+    .next-lesson-label { font-size: 0.6rem; color: #4ade80; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 3px; }
+    .next-lesson-title { font-size: 0.82rem; font-weight: 600; color: var(--white); }
+    .next-lesson-meta { font-size: 0.68rem; color: var(--grey-text); margin-top: 2px; }
+    .next-play-btn {
+      width: 32px; height: 32px; border-radius: 50%; background: rgba(74,222,128,0.15);
+      border: 1px solid rgba(74,222,128,0.3);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .next-play-btn svg { width: 12px; height: 12px; fill: #4ade80; margin-left: 2px; }
+
+    /* Badges */
+    .achievements { display: flex; flex-wrap: wrap; gap: 8px; }
+    .achievement-badge {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--charcoal); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 100px; padding: 6px 12px;
+    }
+    .achievement-badge.earned { border-color: rgba(201,168,76,0.3); background: rgba(201,168,76,0.05); }
+    .achievement-badge.earned .badge-icon { filter: none; }
+    .achievement-badge .badge-icon { font-size: 0.9rem; filter: grayscale(1) opacity(0.4); }
+    .achievement-badge .badge-name { font-size: 0.68rem; font-weight: 600; color: rgba(255,255,255,0.5); letter-spacing: 0.08em; }
+    .achievement-badge.earned .badge-name { color: var(--gold); }
+
+    /* Streak */
+    .streak-row { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+    .streak-fire { font-size: 1.2rem; }
+    .streak-text { font-size: 0.82rem; color: var(--white); font-weight: 600; }
+    .streak-sub { font-size: 0.7rem; color: var(--grey-text); }
+    .streak-days { display: flex; gap: 4px; margin-top: 8px; }
+    .streak-day {
+      width: 28px; height: 28px; border-radius: 4px;
+      background: rgba(255,255,255,0.06); font-size: 0.6rem;
+      color: var(--grey-text); display: flex; align-items: center; justify-content: center;
+      font-weight: 600;
+    }
+    .streak-day.done { background: rgba(201,168,76,0.2); color: var(--gold); }
+    .streak-day.today { background: var(--gold); color: var(--black); }
+
+    /* Dashboard text side */
+    .dashboard-text { }
+    .dash-features { margin-top: 40px; display: flex; flex-direction: column; gap: 24px; }
+    .dash-feature { display: flex; align-items: flex-start; gap: 16px; }
+    .dash-feature-icon {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.2);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .dash-feature-icon svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+    .dash-feature-title { font-size: 0.95rem; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+    .dash-feature-desc { font-size: 0.82rem; color: var(--grey-text); line-height: 1.6; }
+
+    /* =========================================
+       TESTIMONIALS
+    ========================================= */
+    #testimonials {
+      padding: 120px 5%;
+      background: var(--black);
+    }
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; max-width: 1200px; margin: 0 auto;
+    }
+    @media (max-width: 900px) {
+      .testimonials-grid { grid-template-columns: 1fr; max-width: 480px; }
+    }
+    .testimonial-card {
+      background: var(--charcoal);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 4px; padding: 36px 32px;
+      position: relative; overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .testimonial-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .testimonial-card::before {
+      content: '\201C'; position: absolute; top: -10px; right: 20px;
+      font-family: var(--font-serif); font-size: 10rem; line-height: 1;
+      color: rgba(201,168,76,0.06); pointer-events: none;
+    }
+    .stars { display: flex; gap: 3px; margin-bottom: 20px; }
+    .star { font-size: 0.9rem; color: var(--gold); }
+    .testimonial-text {
+      font-size: 0.95rem; color: rgba(255,255,255,0.75);
+      line-height: 1.75; margin-bottom: 28px;
+      font-style: italic;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 14px; }
+    .author-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--charcoal-light);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif); font-size: 1rem; font-weight: 700;
+      color: var(--gold); border: 2px solid rgba(201,168,76,0.2); flex-shrink: 0;
+    }
+    .author-name { font-size: 0.9rem; font-weight: 700; color: var(--white); }
+    .author-detail { font-size: 0.76rem; color: var(--grey-text); margin-top: 2px; }
+    .handicap-badge {
+      margin-left: auto; background: rgba(74,222,128,0.1);
+      border: 1px solid rgba(74,222,128,0.25); border-radius: 4px;
+      padding: 6px 12px; text-align: center; flex-shrink: 0;
+    }
+    .handicap-change { font-size: 0.78rem; font-weight: 700; color: #4ade80; }
+    .handicap-label { font-size: 0.6rem; color: var(--grey-text); letter-spacing: 0.08em; }
+
+    /* =========================================
+       FAQ
+    ========================================= */
+    #faq {
+      padding: 120px 5%;
+      background: var(--charcoal);
+    }
+    .faq-list { max-width: 760px; margin: 0 auto; }
+    .faq-item {
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      overflow: hidden;
+    }
+    .faq-question {
+      width: 100%; text-align: left; padding: 24px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      font-size: 1rem; font-weight: 600; color: var(--white);
+      background: none; border: none; cursor: pointer;
+      transition: color var(--transition);
+    }
+    .faq-question:hover { color: var(--gold); }
+    .faq-question.open { color: var(--gold); }
+    .faq-icon {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      background: rgba(255,255,255,0.05);
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .faq-question.open .faq-icon {
+      background: rgba(201,168,76,0.15); transform: rotate(45deg);
+    }
+    .faq-icon svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .faq-answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                  padding 0.3s ease;
+    }
+    .faq-answer-inner {
+      padding: 0 0 24px;
+      font-size: 0.92rem; color: rgba(255,255,255,0.55); line-height: 1.75;
+    }
+
+    /* =========================================
+       FINAL CTA
+    ========================================= */
+    #final-cta {
+      padding: 140px 5%;
+      background: var(--black);
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 50%, rgba(13,43,26,0.7) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 20% 80%, rgba(200,16,46,0.08) 0%, transparent 60%);
+    }
+    #final-cta .section-title { position: relative; z-index: 1; }
+    #final-cta .section-sub { position: relative; z-index: 1; margin: 0 auto 48px; }
+    .cta-actions { position: relative; z-index: 1; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* =========================================
+       FOOTER
+    ========================================= */
+    footer {
+      background: #0f0f0f; border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 80px 5% 40px;
+    }
+    .footer-inner { max-width: 1400px; margin: 0 auto; }
+    .footer-top {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 64px;
+    }
+    @media (max-width: 900px) {
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+    }
+    @media (max-width: 500px) {
+      .footer-top { grid-template-columns: 1fr; }
+    }
+    .footer-brand {}
+    .footer-logo {
+      font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700;
+      color: var(--white); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 16px;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-tagline { font-size: 0.85rem; color: rgba(255,255,255,0.4); line-height: 1.7; max-width: 260px; margin-bottom: 24px; }
+    .footer-socials { display: flex; gap: 12px; }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.5);
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+    .social-btn:hover { background: var(--red); color: var(--white); border-color: var(--red); }
+    .social-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+    .footer-col-title {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--white); margin-bottom: 20px;
+    }
+    .footer-col-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col-links a {
+      font-size: 0.85rem; color: rgba(255,255,255,0.4);
+      transition: color var(--transition);
+    }
+    .footer-col-links a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.05); padding-top: 32px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: gap;
+      gap: 16px;
+    }
+    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.25); }
+    .footer-copy a { color: var(--gold); }
+    .footer-legal { display: flex; gap: 24px; }
+    .footer-legal a { font-size: 0.76rem; color: rgba(255,255,255,0.25); transition: color var(--transition); }
+    .footer-legal a:hover { color: var(--white); }
+
+    /* =========================================
+       MODAL
+    ========================================= */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; opacity: 0; pointer-events: none;
+      transition: opacity var(--transition);
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--charcoal); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 6px; padding: 52px 48px; max-width: 480px; width: 100%;
+      text-align: center; position: relative;
+      transform: translateY(20px) scale(0.97);
+      transition: transform var(--transition);
+    }
+    .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+    .modal::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--red-dark), var(--red), var(--red-dark));
+      border-radius: 6px 6px 0 0;
+    }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.5);
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition), color var(--transition);
+    }
+    .modal-close:hover { background: rgba(255,255,255,0.12); color: var(--white); }
+    .modal-close svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .modal-icon {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: rgba(200,16,46,0.12); border: 1px solid rgba(200,16,46,0.25);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+    }
+    .modal-icon svg { width: 28px; height: 28px; stroke: var(--red); fill: none; stroke-width: 1.5; }
+    .modal-title {
+      font-family: var(--font-serif); font-size: 1.6rem; font-weight: 700;
+      color: var(--white); margin-bottom: 10px;
+    }
+    .modal-sub { font-size: 0.9rem; color: rgba(255,255,255,0.45); line-height: 1.6; margin-bottom: 32px; }
+    .modal-form { display: flex; flex-direction: column; gap: 12px; }
+    .modal-input {
+      background: var(--black); border: 1px solid rgba(255,255,255,0.1); border-radius: 2px;
+      color: var(--white); font-family: var(--font-sans); font-size: 0.9rem;
+      padding: 14px 16px; width: 100%; outline: none;
+      transition: border-color var(--transition);
+    }
+    .modal-input:focus { border-color: var(--gold); }
+    .modal-input::placeholder { color: rgba(255,255,255,0.25); }
+    .modal-submit {
+      background: var(--red); color: var(--white);
+      font-size: 0.82rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; padding: 16px;
+      border-radius: 2px; border: none; cursor: pointer; width: 100%;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .modal-submit:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .modal-plan-name {
+      display: inline-block; font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.25); border-radius: 100px;
+      padding: 4px 14px; margin-bottom: 20px;
+    }
+
+    /* =========================================
+       TOAST
+    ========================================= */
+    #toastContainer {
+      position: fixed; bottom: 32px; right: 32px;
+      display: flex; flex-direction: column; gap: 10px; z-index: 9999;
+    }
+    .toast {
+      background: var(--charcoal);
+      border: 1px solid rgba(74,222,128,0.3);
+      border-left: 3px solid #4ade80;
+      color: var(--white); font-size: 0.88rem; font-weight: 500;
+      padding: 14px 20px; border-radius: 4px;
+      display: flex; align-items: center; gap: 12px;
+      box-shadow: var(--shadow-md); max-width: 320px;
+      animation: toast-in 0.3s ease forwards;
+    }
+    .toast.toast-out { animation: toast-out 0.3s ease forwards; }
+    .toast-icon { width: 20px; height: 20px; flex-shrink: 0; color: #4ade80; }
+    .toast-icon svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 2.5; }
+    @keyframes toast-in {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes toast-out {
+      from { opacity: 1; transform: translateX(0); }
+      to { opacity: 0; transform: translateX(20px); }
+    }
+
+    /* =========================================
+       DIVIDER
+    ========================================= */
+    .gold-rule {
+      height: 1px; max-width: 80px; background: var(--gold);
+      margin: 20px auto 0; opacity: 0.5;
+    }
+
+    /* =========================================
+       UTILITIES
+    ========================================= */
+    .max-container { max-width: 1400px; margin: 0 auto; }
+    .text-gold { color: var(--gold); }
+    .text-red { color: var(--red); }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="The Postman's Par — Home">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="18" cy="18" r="17" stroke="#C9A84C" stroke-width="1.2"/>
+          <circle cx="18" cy="18" r="7" fill="#C8102E"/>
+          <path d="M18 4 L18 11M18 25 L18 32M4 18 L11 18M25 18 L32 18" stroke="#C9A84C" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="18" cy="18" r="2.5" fill="#C9A84C"/>
+          <path d="M18 11 Q22 14 22 18 Q22 22 18 25 Q14 22 14 18 Q14 14 18 11Z" fill="none" stroke="#C9A84C" stroke-width="0.8" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        <span class="brand-name">The Postman's Par</span>
+        <span class="brand-sub">Golf Academy</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary links">
+      <a href="index.html">Home</a>
+      <a href="index.html#shop">Shop</a>
+      <a href="academy.html" class="active" aria-current="page">Academy</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <a href="index.html" onclick="closeMobileMenu()">Home</a>
+  <a href="index.html#shop" onclick="closeMobileMenu()">Shop</a>
+  <a href="academy.html" class="active" onclick="closeMobileMenu()">Academy</a>
+  <a href="index.html#about" onclick="closeMobileMenu()">About</a>
+  <a href="index.html#contact" onclick="closeMobileMenu()">Contact</a>
+</div>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="hero" aria-label="Academy hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow reveal">
+      <span class="hero-eyebrow-dot"></span>
+      Now Enrolling — Season 2025
+    </div>
+    <h1 class="hero-title reveal delay-1">
+      The Postman's Par<br><em>Academy</em>
+    </h1>
+    <p class="hero-tagline reveal delay-2">
+      Master your game. One lesson at a time.
+    </p>
+    <div class="hero-cta reveal delay-3">
+      <button class="btn-primary" onclick="openModal('Academy')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Start Your Journey
+      </button>
+      <a href="#pricing" class="btn-outline">View Pricing</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">100<span>+</span></div>
+      <div class="hero-stat-label">Video Lessons</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">3</div>
+      <div class="hero-stat-label">Skill Tiers</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">1<span>-on-1</span></div>
+      <div class="hero-stat-label">Coach Reviews</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRICING
+============================================================ -->
+<section id="pricing" aria-labelledby="pricing-heading">
+  <div style="padding: 120px 5%;">
+    <div class="section-header reveal">
+      <p class="section-label">Choose Your Path</p>
+      <h2 class="section-title" id="pricing-heading">Invest in Your Game</h2>
+      <div class="gold-rule"></div>
+      <p class="section-sub" style="margin-top:20px;">Three expertly crafted tiers — from first swing to tournament contender. No contracts. Cancel anytime.</p>
+    </div>
+
+    <!-- Toggle -->
+    <div class="pricing-toggle reveal">
+      <span class="toggle-label active" id="label-monthly">Monthly</span>
+      <div class="toggle-switch" id="pricingToggle" role="switch" aria-checked="false" tabindex="0" onclick="togglePricing()" onkeydown="if(event.key==='Enter'||event.key===' ')togglePricing()">
+        <div class="toggle-knob"></div>
+      </div>
+      <span class="toggle-label" id="label-annual">Annual</span>
+      <span class="save-badge" id="saveBadge">Save up to 30%</span>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Beginner -->
+      <div class="pricing-card reveal delay-1">
+        <div class="pricing-tier">Beginner</div>
+        <div class="pricing-name">The Fairway</div>
+        <div class="pricing-price">
+          <span class="price-amount"><span class="price-currency">£</span><span class="price-val" data-monthly="9.99" data-annual="7.42">9.99</span></span>
+          <span class="price-period">/month</span>
+        </div>
+        <div class="price-annual-note" id="note-0"></div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li><span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>20+ beginner video lessons</li>
+          <li><span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Grip &amp; stance fundamentals</li>
+          <li><span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Weekly practice drills</li>
+          <li><span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Progress tracker</li>
+          <li><span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Community access</li>
+        </ul>
+        <button class="btn-outline" onclick="openModal('The Fairway')">Get Started</button>
+      </div>
+
+      <!-- Intermediate — Popular -->
+      <div class="pricing-card popular reveal delay-2">
+        <div class="popular-badge">Most Popular</div>
+        <div class="pricing-tier">Intermediate</div>
+        <div class="pricing-name">The Approach</div>
+        <div class="pricing-price">
+          <span class="price-amount"><span class="price-currency">£</span><span class="price-val" data-monthly="19.99" data-annual="14.92">19.99</span></span>
+          <span class="price-period">/month</span>
+        </div>
+        <div class="price-annual-note" id="note-1"></div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li><span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Everything in Beginner</li>
+          <li><span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>50+ video lessons</li>
+          <li><span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Course management strategy</li>
+          <li><span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Shot-shaping techniques</li>
+          <li><span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Monthly live Q&amp;A</li>
+          <li><span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Personalised feedback form</li>
+        </ul>
+        <button class="btn-primary" onclick="openModal('The Approach')">Get Started</button>
+      </div>
+
+      <!-- Advanced -->
+      <div class="pricing-card reveal delay-3">
+        <div class="pricing-tier">Advanced</div>
+        <div class="pricing-name">The 19th Hole</div>
+        <div class="pricing-price">
+          <span class="price-amount"><span class="price-currency">£</span><span class="price-val" data-monthly="34.99" data-annual="24.92">34.99</span></span>
+          <span class="price-period">/month</span>
+        </div>
+        <div class="price-annual-note" id="note-2"></div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li><span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Everything in Intermediate</li>
+          <li><span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>100+ video lessons</li>
+          <li><span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>1-on-1 monthly coach review</li>
+          <li><span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Tournament preparation</li>
+          <li><span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Mental game masterclass</li>
+          <li><span class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Priority support</li>
+        </ul>
+        <button class="btn-outline" onclick="openModal('The 19th Hole')">Get Started</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     COACHING TIERS PREVIEW
+============================================================ -->
+<section id="tiers" aria-labelledby="tiers-heading">
+  <div class="section-header reveal" style="max-width:1200px;margin:0 auto 64px;">
+    <p class="section-label">Inside the Academy</p>
+    <h2 class="section-title" id="tiers-heading">What You'll Learn</h2>
+    <div class="gold-rule"></div>
+    <p class="section-sub" style="margin:20px auto 0;">Every tier is built around a structured curriculum, designed to take your game from ground level to elite.</p>
+  </div>
+
+  <div class="tiers-grid max-container">
+    <!-- Beginner -->
+    <div class="tier-col beginner reveal delay-1">
+      <div class="tier-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+        </svg>
+      </div>
+      <div class="tier-label">Beginner</div>
+      <div class="tier-name">The Fairway</div>
+      <div class="tier-items">
+        <div class="tier-item">
+          <span class="tier-item-icon">⛳</span>
+          <div class="tier-item-text">
+            <div class="tier-item-title">Golf Fundamentals</div>
+            <div class="tier-item-desc">Rules, etiquette, equipment basics and course navigation.</div>
+          </div>
+        </div>
+        <div class="tier-item">
+          <span class="tier-item-icon">🤲</span>
+          <div class="tier-item-text">
+            <div class="tier-item-title">Grip, Stance &amp; Swing Basics</div>
+            <div class="tier-item-desc">Build a solid technical foundation from day one.</div>
+          </div>
+        </div>
+        <div class="tier-item">
+          <span class="tier-item-icon">🏌️</span>
+          <div class="tier-item-text">
+            <div class="tier-item-title">Short Game Intro</div>
+            <div class="tier-item-desc">Chipping, pitching and basic putting technique.</div>
+          </div>
+        </div>
+        <div class="tier-item">
+          <span class="tier-item-icon">📊</span>
+          <div class="tier-item-text">
+            <div class="tier-item-title">Progress Tracking</div>
+            <div class="tier-item-desc">Weekly drills and personal milestone system.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Intermediate -->
+    <div class="tier-col intermediate reveal delay-2">
+      <div class="tier-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+        </svg>
+      </div>
+      <div class="tier-label">Intermediate</div>
+      <div class="tier-name">The Approach</div>
+      <div class="tier-items">
+        <div class="tier-item">
+          <span class="tier-item-icon">🔧</span>
+          <div class="tier-item-text">
+            <div class="tier-item-title">Iron Play Mastery</div>
+            <div class="tier-item-desc">Compression, trajectory control and consistent ball-striking.</div>
+          </div>
+        </div>
+        <div class="tier-item">
+          <span class="tier-item-icon">🗺️</span>
+          <div class="tier-item-text">
+            <div class="tier-item-title">Course Strategy</div>
+            <div class="tier-item-desc">How to play smart: risk/reward, pin placement and club selection.</div>
+          </div>
+        </div>
+        <div class="tier-item">
+          <span class="tier-item-icon">🏖️</span>
+          <div class="tier-item-text">
+            <div class="tier-item-title">Bunker Shots</div>
+            <div class="tier-item-desc">Greenside and fairway bunker technique made simple.</div>
+          </div>
+        </div>
+        <div class="tier-item">
+          <span class="tier-item-icon">🎯</span>
+          <div class="tier-item-text">
+            <div class="tier-item-title">Putting Masterclass</div>
+            <div class="tier-item-desc">Green reading, pace control and pressure putting.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Advanced -->
+    <div class="tier-col advanced reveal delay-3">
+      <div class="tier-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+        </svg>
+      </div>
+      <div class="tier-label">Advanced</div>
+      <div class="tier-name">The 19th Hole</div>
+      <div class="tier-items">
+        <div class="tier-item">
+          <span class="tier-item-icon">✈️</span>
+          <div class="tier-item-text">
+            <div class="tier-item-title">Ball Flight Laws</div>
+            <div class="tier-item-desc">D-Plane, spin axis and dialling in every shot shape.</div>
+          </div>
+        </div>
+        <div class="tier-item">
+          <span class="tier-item-icon">🏆</span>
+          <div class="tier-item-text">
+            <div class="tier-item-title">Tournament Preparation</div>
+            <div class="tier-item-desc">Pre-round routines, game plans and scoring strategy.</div>
+          </div>
+        </div>
+        <div class="tier-item">
+          <span class="tier-item-icon">🧠</span>
+          <div class="tier-item-text">
+            <div class="tier-item-title">Mental Performance</div>
+            <div class="tier-item-desc">Focus, resilience and elite mental frameworks for competition.</div>
+          </div>
+        </div>
+        <div class="tier-item">
+          <span class="tier-item-icon">⚙️</span>
+          <div class="tier-item-text">
+            <div class="tier-item-title">Custom Drills</div>
+            <div class="tier-item-desc">Personalised practice plans reviewed monthly by your coach.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SAMPLE LESSONS
+============================================================ -->
+<section id="lessons" aria-labelledby="lessons-heading">
+  <div class="section-header reveal" style="max-width:1200px;margin:0 auto 64px;">
+    <p class="section-label">Sample Lessons</p>
+    <h2 class="section-title" id="lessons-heading">Preview the Academy</h2>
+    <div class="gold-rule"></div>
+    <p class="section-sub" style="margin:20px auto 0;">Get a taste of what's inside. Full access unlocks when you subscribe.</p>
+  </div>
+
+  <div class="lessons-grid max-container" style="padding: 0 5%;">
+    <!-- Lesson 1 -->
+    <div class="lesson-card reveal delay-1" onclick="openModal('The Fairway')">
+      <div class="lesson-thumb">
+        <div class="thumb-bg-pattern"></div>
+        <span class="thumb-tier-badge badge-beginner">Beginner</span>
+        <span class="thumb-duration">12 mins</span>
+        <div class="thumb-play">
+          <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+        <div class="thumb-lock-overlay">
+          <div class="lock-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div class="unlock-text">Unlock with subscription</div>
+        </div>
+      </div>
+      <div class="lesson-body">
+        <div class="lesson-title">Perfect Your Grip</div>
+        <div class="lesson-meta">
+          <span class="lesson-meta-text">Lesson 1 · Fundamentals</span>
+          <span class="lesson-unlock-btn">
+            Unlock
+            <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8Z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lesson 2 -->
+    <div class="lesson-card reveal delay-2" onclick="openModal('The Approach')">
+      <div class="lesson-thumb">
+        <div class="thumb-bg-pattern"></div>
+        <span class="thumb-tier-badge badge-intermediate">Intermediate</span>
+        <span class="thumb-duration">18 mins</span>
+        <div class="thumb-play">
+          <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+        <div class="thumb-lock-overlay">
+          <div class="lock-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div class="unlock-text">Unlock with subscription</div>
+        </div>
+      </div>
+      <div class="lesson-body">
+        <div class="lesson-title">Reading Greens Like a Pro</div>
+        <div class="lesson-meta">
+          <span class="lesson-meta-text">Lesson 14 · Putting</span>
+          <span class="lesson-unlock-btn">
+            Unlock
+            <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8Z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lesson 3 -->
+    <div class="lesson-card reveal delay-3" onclick="openModal('The 19th Hole')">
+      <div class="lesson-thumb">
+        <div class="thumb-bg-pattern"></div>
+        <span class="thumb-tier-badge badge-advanced">Advanced</span>
+        <span class="thumb-duration">24 mins</span>
+        <div class="thumb-play">
+          <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+        <div class="thumb-lock-overlay">
+          <div class="lock-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div class="unlock-text">Unlock with subscription</div>
+        </div>
+      </div>
+      <div class="lesson-body">
+        <div class="lesson-title">Course Management Strategy</div>
+        <div class="lesson-meta">
+          <span class="lesson-meta-text">Lesson 28 · Strategy</span>
+          <span class="lesson-unlock-btn">
+            Unlock
+            <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8Z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROGRESS DASHBOARD PREVIEW
+============================================================ -->
+<section id="dashboard" aria-labelledby="dashboard-heading">
+  <div class="dashboard-wrapper">
+    <!-- Mockup -->
+    <div class="dashboard-mockup reveal delay-1">
+      <div class="mockup-bar">
+        <span class="mockup-dot"></span>
+        <span class="mockup-dot"></span>
+        <span class="mockup-dot"></span>
+        <span class="mockup-title">Member Dashboard</span>
+      </div>
+      <div class="mockup-body">
+
+        <!-- Stats -->
+        <div class="dash-stats">
+          <div class="dash-stat">
+            <div class="dash-stat-label">Completed</div>
+            <div class="dash-stat-val">12<span class="dash-unit">/50</span></div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-label">Streak</div>
+            <div class="dash-stat-val">7<span class="dash-unit"> days</span></div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-label">Tier</div>
+            <div class="dash-stat-val" style="font-size:1rem;color:var(--gold);">Approach</div>
+          </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="dash-section">
+          <div class="dash-section-title">Course Progress</div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill"></div>
+          </div>
+          <div class="progress-labels">
+            <span class="progress-label">0%</span>
+            <span class="progress-label current">24% complete</span>
+            <span class="progress-label">100%</span>
+          </div>
+        </div>
+
+        <!-- Streak days -->
+        <div class="dash-section">
+          <div class="dash-section-title">This Week</div>
+          <div class="streak-days">
+            <div class="streak-day done">M</div>
+            <div class="streak-day done">T</div>
+            <div class="streak-day done">W</div>
+            <div class="streak-day done">T</div>
+            <div class="streak-day today">F</div>
+            <div class="streak-day">S</div>
+            <div class="streak-day">S</div>
+          </div>
+        </div>
+
+        <!-- Next lesson -->
+        <div class="dash-section">
+          <div class="dash-section-title">Up Next</div>
+          <div class="next-lesson-card">
+            <div class="next-lesson-thumb">
+              <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <div class="next-lesson-info">
+              <div class="next-lesson-label">Lesson 13 · Iron Play</div>
+              <div class="next-lesson-title">Dialling In Your 7 Iron</div>
+              <div class="next-lesson-meta">16 mins · Intermediate</div>
+            </div>
+            <div class="next-play-btn">
+              <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Achievements -->
+        <div class="dash-section">
+          <div class="dash-section-title">Achievements</div>
+          <div class="achievements">
+            <div class="achievement-badge earned">
+              <span class="badge-icon">🔥</span>
+              <span class="badge-name">7-Day Streak</span>
+            </div>
+            <div class="achievement-badge earned">
+              <span class="badge-icon">🎯</span>
+              <span class="badge-name">First Lesson</span>
+            </div>
+            <div class="achievement-badge earned">
+              <span class="badge-icon">⛳</span>
+              <span class="badge-name">Fairway Clear</span>
+            </div>
+            <div class="achievement-badge">
+              <span class="badge-icon">🏆</span>
+              <span class="badge-name">Half-Way</span>
+            </div>
+            <div class="achievement-badge">
+              <span class="badge-icon">👑</span>
+              <span class="badge-name">Completed</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Text -->
+    <div class="dashboard-text reveal delay-2">
+      <p class="section-label">Member Experience</p>
+      <h2 class="section-title" id="dashboard-heading">Your Progress,<br>Your Pace</h2>
+      <div class="gold-rule" style="margin: 20px 0 0;"></div>
+      <p class="section-sub" style="margin-top:20px;">Every subscriber gets access to a personal dashboard — track every lesson, maintain your streak, earn achievements and pick up exactly where you left off.</p>
+
+      <div class="dash-features">
+        <div class="dash-feature">
+          <div class="dash-feature-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div>
+            <div class="dash-feature-title">Smart Progress Tracking</div>
+            <div class="dash-feature-desc">Visual milestones and completion maps across every module in your tier.</div>
+          </div>
+        </div>
+        <div class="dash-feature">
+          <div class="dash-feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="dash-feature-title">Achievement Badges</div>
+            <div class="dash-feature-desc">Gamified milestones to keep you motivated — from first lesson to course graduate.</div>
+          </div>
+        </div>
+        <div class="dash-feature">
+          <div class="dash-feature-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="dash-feature-title">Daily Streak Counter</div>
+            <div class="dash-feature-desc">Build a habit with a daily streak system that rewards consistent practice.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+============================================================ -->
+<section id="testimonials" aria-labelledby="testimonials-heading">
+  <div class="section-header reveal" style="max-width:1200px;margin:0 auto 64px;">
+    <p class="section-label">Member Stories</p>
+    <h2 class="section-title" id="testimonials-heading">Real Golfers. Real Results.</h2>
+    <div class="gold-rule"></div>
+  </div>
+
+  <div class="testimonials-grid max-container" style="padding: 0 5%;">
+    <!-- T1 -->
+    <div class="testimonial-card reveal delay-1">
+      <div class="stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testimonial-text">"I came in as a complete beginner — 30 handicap, no idea what I was doing. Within three months on The Fairway tier I was breaking 90 and actually understanding the game. The video lessons are seriously high quality. Worth every penny."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">JT</div>
+        <div>
+          <div class="author-name">James Thornton</div>
+          <div class="author-detail">The Fairway · 6 months</div>
+        </div>
+        <div class="handicap-badge">
+          <div class="handicap-change">28 → 18</div>
+          <div class="handicap-label">Handicap</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- T2 -->
+    <div class="testimonial-card reveal delay-2">
+      <div class="stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testimonial-text">"The Approach tier completely transformed my iron play. The course management module alone saved me 4 shots per round. The monthly live Q&amp;A is brilliant — you get direct access to an elite coach. I went from 15 to 9 handicap in under a year."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">SR</div>
+        <div>
+          <div class="author-name">Sarah Richards</div>
+          <div class="author-detail">The Approach · 11 months</div>
+        </div>
+        <div class="handicap-badge">
+          <div class="handicap-change">15 → 9</div>
+          <div class="handicap-label">Handicap</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- T3 -->
+    <div class="testimonial-card reveal delay-3">
+      <div class="stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testimonial-text">"The 19th Hole is elite. The 1-on-1 coach review caught a swing flaw I'd had for years — fixed in two sessions. The mental performance module is outstanding. I finished second in my club championship last season. This academy is the real deal."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">MP</div>
+        <div>
+          <div class="author-name">Marcus Powell</div>
+          <div class="author-detail">The 19th Hole · 14 months</div>
+        </div>
+        <div class="handicap-badge">
+          <div class="handicap-change">8 → 3</div>
+          <div class="handicap-label">Handicap</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+============================================================ -->
+<section id="faq" aria-labelledby="faq-heading">
+  <div class="section-header reveal" style="max-width:760px;margin:0 auto 64px;">
+    <p class="section-label">FAQ</p>
+    <h2 class="section-title" id="faq-heading">Got Questions?</h2>
+    <div class="gold-rule"></div>
+  </div>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
+        Can I cancel anytime?
+        <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+      </button>
+      <div class="faq-answer" aria-hidden="true">
+        <div class="faq-answer-inner">Yes, absolutely. There are no lock-in contracts or cancellation fees. You can cancel your subscription at any time from your account dashboard, and you'll retain access until the end of your current billing period. No questions asked.</div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
+        What equipment do I need?
+        <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+      </button>
+      <div class="faq-answer" aria-hidden="true">
+        <div class="faq-answer-inner">Just a device to watch on — phone, tablet, laptop or TV. For the lessons themselves, a basic set of golf clubs is all you need to start. We cover equipment recommendations in the fundamentals module, so you won't need to spend a fortune before you even begin.</div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
+        How long are the video lessons?
+        <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+      </button>
+      <div class="faq-answer" aria-hidden="true">
+        <div class="faq-answer-inner">Lessons range from 8 to 30 minutes depending on the topic. Beginner lessons tend to be shorter and more focused, while advanced sessions can be longer to cover complex concepts in depth. You can pause, rewind and re-watch as many times as you like.</div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
+        Can I download lessons for offline viewing?
+        <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+      </button>
+      <div class="faq-answer" aria-hidden="true">
+        <div class="faq-answer-inner">Offline downloads will be available at launch via our mobile app, which is currently in development. At launch, all content will be accessible via browser with adaptive streaming. We'll notify all subscribers the moment offline mode goes live.</div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
+        Is there a free trial?
+        <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+      </button>
+      <div class="faq-answer" aria-hidden="true">
+        <div class="faq-answer-inner">We're planning a 7-day free trial for all tiers at launch. Early subscribers who sign up to our waitlist will receive exclusive early-access pricing and an extended 14-day trial. Drop your email above to secure your spot.</div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
+        How does the 1-on-1 review work?
+        <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+      </button>
+      <div class="faq-answer" aria-hidden="true">
+        <div class="faq-answer-inner">Available exclusively on The 19th Hole tier. Each month, you submit a short swing video via the dashboard. Your assigned coach reviews it in detail and returns a personalised video response with specific feedback, drills and targets for the following month. It's as close to a private lesson as you'll get online.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FINAL CTA
+============================================================ -->
+<section id="final-cta" aria-labelledby="cta-heading">
+  <div class="cta-bg"></div>
+  <p class="section-label reveal" style="position:relative;z-index:1;">Join the Academy</p>
+  <h2 class="section-title reveal delay-1" id="cta-heading" style="font-size:clamp(2.2rem,5vw,4rem);">Ready to Lower<br>Your Handicap?</h2>
+  <p class="section-sub reveal delay-2">Start your journey today. Join hundreds of golfers already on the waitlist.</p>
+  <div class="cta-actions reveal delay-3">
+    <button class="btn-primary" onclick="openModal('Academy')" style="font-size:0.9rem;padding:18px 44px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      Subscribe Now
+    </button>
+    <a href="#pricing" class="btn-outline" style="font-size:0.9rem;padding:17px 44px;">View Plans</a>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">The Postman's <span>Par</span></div>
+        <p class="footer-tagline">Premium golf coaching and equipment for the modern golfer. Play with purpose.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.95C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Twitter / X">
+            <svg viewBox="0 0 24 24"><path d="M4 4l16 16M4 20L20 4"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Academy</div>
+        <nav class="footer-col-links">
+          <a href="#pricing">Pricing Plans</a>
+          <a href="#tiers">Curriculum</a>
+          <a href="#lessons">Sample Lessons</a>
+          <a href="#dashboard">Dashboard</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <nav class="footer-col-links">
+          <a href="index.html#shop">All Products</a>
+          <a href="index.html#shop">Headwear</a>
+          <a href="index.html#shop">Apparel</a>
+          <a href="index.html#shop">Accessories</a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Company</div>
+        <nav class="footer-col-links">
+          <a href="index.html#about">About</a>
+          <a href="index.html#contact">Contact</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms &amp; Conditions</a>
+          <a href="#">Cookie Policy</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2025 <a href="index.html">The Postman's Par</a>. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     MODAL — Coming Soon
+============================================================ -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="modal-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    </div>
+    <div class="modal-plan-name" id="modalPlanName">The Academy</div>
+    <h3 class="modal-title" id="modalTitle">Coming Soon</h3>
+    <p class="modal-sub">The Academy launches later this year. Enter your email below and we'll notify you the moment doors open — plus early-access pricing.</p>
+    <form class="modal-form" onsubmit="handleModalSubmit(event)">
+      <input class="modal-input" id="modalEmail" type="email" placeholder="Your email address" required autocomplete="email" />
+      <button class="modal-submit" type="submit">Notify Me at Launch</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============================================================
+     TOAST CONTAINER
+============================================================ -->
+<div id="toastContainer" aria-live="polite"></div>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  // ============================================================
+  // SCROLL REVEAL
+  // ============================================================
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // ============================================================
+  // NAVBAR SCROLL
+  // ============================================================
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // ============================================================
+  // HAMBURGER
+  // ============================================================
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = hamburger.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', isOpen);
+    mobileMenu.classList.toggle('open', isOpen);
+    mobileMenu.setAttribute('aria-hidden', !isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  function closeMobileMenu() {
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    mobileMenu.classList.remove('open');
+    mobileMenu.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+      closeMobileMenu();
+    }
+  });
+
+  // ============================================================
+  // PRICING TOGGLE — Monthly / Annual
+  // ============================================================
+  let isAnnual = false;
+  const annualPrices = { 0: '89', 1: '179', 2: '299' };
+  const monthlyPrices = { 0: '9.99', 1: '19.99', 2: '34.99' };
+  const monthlyEquiv = { 0: '7.42', 1: '14.92', 2: '24.92' };
+  const savings = { 0: '26%', 1: '25%', 2: '29%' };
+  const planNames = { 0: 'The Fairway', 1: 'The Approach', 2: 'The 19th Hole' };
+
+  function togglePricing() {
+    isAnnual = !isAnnual;
+    const toggle = document.getElementById('pricingToggle');
+    const saveBadge = document.getElementById('saveBadge');
+    const labelMonthly = document.getElementById('label-monthly');
+    const labelAnnual = document.getElementById('label-annual');
+
+    toggle.classList.toggle('annual', isAnnual);
+    toggle.setAttribute('aria-checked', isAnnual);
+    saveBadge.classList.toggle('visible', isAnnual);
+    labelMonthly.classList.toggle('active', !isAnnual);
+    labelAnnual.classList.toggle('active', isAnnual);
+
+    const priceEls = document.querySelectorAll('.price-val');
+    priceEls.forEach((el, i) => {
+      el.style.transition = 'opacity 0.2s ease';
+      el.style.opacity = '0';
+      setTimeout(() => {
+        if (isAnnual) {
+          el.textContent = monthlyEquiv[i];
+        } else {
+          el.textContent = monthlyPrices[i];
+        }
+        el.style.opacity = '1';
+      }, 180);
+    });
+
+    for (let i = 0; i < 3; i++) {
+      const noteEl = document.getElementById(`note-${i}`);
+      if (noteEl) {
+        if (isAnnual) {
+          noteEl.style.color = 'rgba(74,222,128,0.8)';
+          noteEl.textContent = `£${annualPrices[i]}/year billed annually — save ${savings[i]}`;
+        } else {
+          noteEl.textContent = '';
+        }
+      }
+    }
+  }
+
+  // ============================================================
+  // FAQ ACCORDION
+  // ============================================================
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.faq-question.open').forEach(q => {
+      q.classList.remove('open');
+      q.setAttribute('aria-expanded', 'false');
+      q.nextElementSibling.style.maxHeight = null;
+      q.nextElementSibling.setAttribute('aria-hidden', 'true');
+    });
+
+    // Open this one if it was closed
+    if (!isOpen) {
+      btn.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+      answer.setAttribute('aria-hidden', 'false');
+    }
+  }
+
+  // ============================================================
+  // MODAL
+  // ============================================================
+  function openModal(planName) {
+    const overlay = document.getElementById('modalOverlay');
+    const planNameEl = document.getElementById('modalPlanName');
+    if (planName && planNameEl) planNameEl.textContent = planName;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => {
+      const emailInput = document.getElementById('modalEmail');
+      if (emailInput) emailInput.focus();
+    }, 300);
+  }
+
+  function closeModal() {
+    const overlay = document.getElementById('modalOverlay');
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  function handleModalSubmit(e) {
+    e.preventDefault();
+    const email = document.getElementById('modalEmail').value;
+    closeModal();
+    setTimeout(() => {
+      showToast(`You're on the list! We'll email ${email} when we launch. 🏌️`);
+    }, 200);
+    e.target.reset();
+  }
+
+  // ============================================================
+  // TOAST
+  // ============================================================
+  function showToast(message) {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = `
+      <div class="toast-icon">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      ${message}
+    `;
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.classList.add('toast-out');
+      setTimeout(() => toast.remove(), 300);
+    }, 4000);
+  }
+
+  // ============================================================
+  // ESC KEY
+  // ============================================================
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeModal();
+      closeMobileMenu();
+    }
+  });
+
+  // ============================================================
+  // SMOOTH SCROLL ANCHORS
+  // ============================================================
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (href === '#') return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        const navH = 72;
+        const top = target.getBoundingClientRect().top + window.scrollY - navH - 20;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
