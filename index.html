@@ -1,0 +1,2520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Postman's Par — Play with Purpose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================
+       RESET & BASE
+    ========================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --red: #C8102E;
+      --red-dark: #a00d24;
+      --red-light: #e8102e;
+      --white: #FFFFFF;
+      --black: #1a1a1a;
+      --charcoal: #2a2a2a;
+      --charcoal-mid: #3a3a3a;
+      --charcoal-light: #4a4a4a;
+      --gold: #C9A84C;
+      --gold-light: #dfc06a;
+      --grey-light: #f5f5f5;
+      --grey-mid: #e0e0e0;
+      --grey-text: #888;
+      --font-sans: 'Inter', sans-serif;
+      --font-serif: 'Playfair Display', serif;
+      --nav-height: 72px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+      --shadow-md: 0 8px 32px rgba(0,0,0,0.14);
+      --shadow-lg: 0 20px 60px rgba(0,0,0,0.22);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    ul { list-style: none; }
+
+    /* =========================================
+       SCROLLBAR
+    ========================================= */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+    /* =========================================
+       NAVIGATION
+    ========================================= */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: var(--nav-height);
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      padding: 0 5%;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+
+    #navbar.scrolled {
+      background: rgba(26, 26, 26, 0.97);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 36px;
+      height: 36px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-icon svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .nav-logo-text .brand-name {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--white);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-logo-text .brand-sub {
+      font-size: 0.6rem;
+      color: var(--gold);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      position: relative;
+      transition: color var(--transition);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cart-btn {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      transition: color var(--transition);
+    }
+
+    .nav-cart-btn:hover { color: var(--gold); }
+
+    .nav-cart-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 18px;
+      height: 18px;
+      background: var(--red);
+      color: var(--white);
+      font-size: 0.65rem;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+
+    .cart-badge.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      transition: var(--transition);
+      border-radius: 2px;
+    }
+
+    .nav-hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .nav-hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+    .nav-hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile Nav Menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      background: rgba(26,26,26,0.98);
+      backdrop-filter: blur(16px);
+      padding: 24px 5%;
+      z-index: 999;
+      flex-direction: column;
+      gap: 0;
+      transform: translateY(-100%);
+      transition: transform var(--transition);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+      transform: translateY(0);
+    }
+
+    .mobile-menu a {
+      color: rgba(255,255,255,0.85);
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* =========================================
+       HERO
+    ========================================= */
+    #hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--black);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 60% 40%, rgba(200,16,46,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 80% at 20% 80%, rgba(201,168,76,0.08) 0%, transparent 50%),
+        linear-gradient(160deg, #0d0d0d 0%, #1a1a1a 40%, #111 100%);
+    }
+
+    /* Subtle golf-course texture lines */
+    .hero-texture {
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 60px,
+          rgba(255,255,255,0.012) 60px,
+          rgba(255,255,255,0.012) 61px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 60px,
+          rgba(255,255,255,0.012) 60px,
+          rgba(255,255,255,0.012) 61px
+        );
+    }
+
+    /* Decorative arc */
+    .hero-arc {
+      position: absolute;
+      bottom: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200%;
+      height: 300px;
+      background: var(--white);
+      border-radius: 50% 50% 0 0;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 120px 5% 180px;
+      max-width: 900px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.6;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    .hero-title .line-accent {
+      color: var(--red);
+      font-style: italic;
+    }
+
+    .hero-title .line-sub {
+      font-size: clamp(1.8rem, 4vw, 3.5rem);
+      font-weight: 400;
+      font-style: italic;
+      color: rgba(255,255,255,0.6);
+      display: block;
+      margin-top: 4px;
+    }
+
+    .hero-tagline {
+      margin: 32px auto 0;
+      color: rgba(255,255,255,0.55);
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      max-width: 480px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 48px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--red);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border-radius: 2px;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .btn-primary:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(200,16,46,0.35);
+    }
+
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 16px 4px;
+      border-bottom: 1px solid rgba(255,255,255,0.25);
+      transition: color var(--transition), border-color var(--transition);
+    }
+
+    .btn-secondary:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.3);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      z-index: 2;
+      animation: scrollPulse 2.5s ease-in-out infinite;
+    }
+
+    .hero-scroll-hint .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: translateX(-50%) translateY(0); }
+      50% { opacity: 0.9; transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* =========================================
+       SECTION SHARED
+    ========================================= */
+    .section-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--red);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-eyebrow::before,
+    .section-eyebrow::after {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--red);
+      opacity: 0.5;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--black);
+      line-height: 1.1;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--red);
+    }
+
+    .section-subtitle {
+      margin-top: 16px;
+      color: var(--grey-text);
+      font-size: 1rem;
+      font-weight: 300;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* =========================================
+       MARQUEE STRIP
+    ========================================= */
+    .marquee-strip {
+      background: var(--red);
+      color: var(--white);
+      padding: 14px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .marquee-track span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0 40px;
+    }
+
+    .marquee-track span.dot {
+      color: rgba(255,255,255,0.5);
+      padding: 0;
+    }
+
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* =========================================
+       SHOP SECTION
+    ========================================= */
+    #shop {
+      padding: 100px 0 120px;
+      background: var(--white);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(0,0,0,0.12);
+    }
+
+    .product-image-wrap {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+
+    .product-image-bg {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .product-card:hover .product-image-bg {
+      transform: scale(1.04);
+    }
+
+    /* Individual product image gradients */
+    .product-card:nth-child(1) .product-image-bg {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d0a12 50%, #C8102E 100%);
+    }
+    .product-card:nth-child(2) .product-image-bg {
+      background: linear-gradient(135deg, #f0f0f0 0%, #e8e8e8 50%, #C8102E22 100%);
+    }
+    .product-card:nth-child(3) .product-image-bg {
+      background: linear-gradient(135deg, #0f2a1a 0%, #1a4a2a 60%, #2d6b3d 100%);
+    }
+    .product-card:nth-child(4) .product-image-bg {
+      background: linear-gradient(135deg, #1a1a1a 0%, #3a2a0a 50%, #C9A84C 100%);
+    }
+    .product-card:nth-child(5) .product-image-bg {
+      background: linear-gradient(135deg, #0a1a2a 0%, #1a3a5a 60%, #2a5a8a 100%);
+    }
+    .product-card:nth-child(6) .product-image-bg {
+      background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #333 100%);
+    }
+
+    .product-icon {
+      position: relative;
+      z-index: 2;
+    }
+
+    .product-icon svg {
+      width: 72px;
+      height: 72px;
+      opacity: 0.85;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--red);
+      color: var(--white);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 2px;
+      z-index: 3;
+    }
+
+    .product-badge.gold {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .product-info {
+      padding: 22px 22px 24px;
+    }
+
+    .product-category {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--grey-text);
+      margin-bottom: 8px;
+    }
+
+    .product-name {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--black);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .product-price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--black);
+      letter-spacing: -0.01em;
+    }
+
+    .add-to-bag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--black);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      border-radius: 2px;
+      border: 2px solid var(--black);
+      transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+      white-space: nowrap;
+    }
+
+    .add-to-bag-btn:hover {
+      background: var(--red);
+      border-color: var(--red);
+      transform: translateY(-1px);
+    }
+
+    .add-to-bag-btn svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    /* =========================================
+       ABOUT SECTION
+    ========================================= */
+    #about {
+      padding: 120px 0;
+      background: var(--grey-light);
+      overflow: hidden;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-content .section-header {
+      text-align: left;
+      margin-bottom: 28px;
+    }
+
+    .about-body {
+      color: #555;
+      font-size: 1rem;
+      line-height: 1.9;
+      font-weight: 300;
+    }
+
+    .about-body p + p {
+      margin-top: 18px;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+      padding-top: 40px;
+      border-top: 1px solid var(--grey-mid);
+    }
+
+    .about-stat-num {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--red);
+      line-height: 1;
+    }
+
+    .about-stat-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--grey-text);
+      margin-top: 6px;
+    }
+
+    .about-visual {
+      position: relative;
+      height: 520px;
+    }
+
+    .about-card-main {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 60px;
+      bottom: 60px;
+      background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .about-card-main::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 80% 20%, rgba(200,16,46,0.15), transparent),
+        radial-gradient(ellipse 50% 70% at 20% 80%, rgba(201,168,76,0.1), transparent);
+    }
+
+    .about-card-main-text {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .about-card-main-text .big-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 2rem;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.3;
+    }
+
+    .about-card-main-text .quote-attr {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 20px;
+    }
+
+    .about-card-accent {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 200px;
+      height: 200px;
+      background: var(--red);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .about-card-accent-icon {
+      width: 48px;
+      height: 48px;
+    }
+
+    .about-card-accent-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: rgba(255,255,255,0.9);
+    }
+
+    .about-card-accent-text {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.9);
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .about-card-line {
+      position: absolute;
+      top: 60px;
+      right: 40px;
+      bottom: 220px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    /* =========================================
+       FEATURES STRIP
+    ========================================= */
+    .features-strip {
+      background: var(--black);
+      padding: 60px 0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      text-align: center;
+    }
+
+    .feature-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+    }
+
+    .feature-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .feature-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* =========================================
+       NEWSLETTER
+    ========================================= */
+    #newsletter {
+      background: var(--red);
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #newsletter::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 80% 50%, rgba(0,0,0,0.15), transparent),
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 20px,
+          rgba(0,0,0,0.04) 20px,
+          rgba(0,0,0,0.04) 21px
+        );
+    }
+
+    .newsletter-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .newsletter-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 16px;
+    }
+
+    .newsletter-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .newsletter-sub {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.95rem;
+      font-weight: 300;
+      margin-bottom: 40px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      border-radius: 3px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+
+    .newsletter-input {
+      flex: 1;
+      padding: 18px 22px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      border: none;
+      outline: none;
+      background: rgba(255,255,255,0.95);
+      color: var(--black);
+    }
+
+    .newsletter-input::placeholder {
+      color: #999;
+    }
+
+    .newsletter-submit {
+      padding: 18px 28px;
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition);
+      white-space: nowrap;
+    }
+
+    .newsletter-submit:hover {
+      background: #333;
+    }
+
+    .newsletter-disclaimer {
+      margin-top: 16px;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* =========================================
+       FOOTER
+    ========================================= */
+    footer {
+      background: var(--black);
+      color: rgba(255,255,255,0.65);
+    }
+
+    .footer-top {
+      padding: 80px 0 60px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .footer-brand .nav-logo-text .brand-name {
+      font-size: 1.1rem;
+    }
+
+    .footer-brand-desc {
+      margin-top: 20px;
+      font-size: 0.88rem;
+      line-height: 1.8;
+      max-width: 280px;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .social-link {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.5);
+      transition: border-color var(--transition), color var(--transition), background var(--transition);
+    }
+
+    .social-link:hover {
+      border-color: var(--red);
+      color: var(--white);
+      background: var(--red);
+    }
+
+    .social-link svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    .footer-col-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    .footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-col ul a {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.45);
+      transition: color var(--transition);
+    }
+
+    .footer-col ul a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-copyright {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-legal a {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+      transition: color var(--transition);
+    }
+
+    .footer-legal a:hover { color: rgba(255,255,255,0.6); }
+
+    /* =========================================
+       CART DRAWER
+    ========================================= */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+
+    .cart-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(420px, 100vw);
+      background: var(--white);
+      z-index: 2001;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: -20px 0 60px rgba(0,0,0,0.2);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 28px 22px;
+      border-bottom: 1px solid var(--grey-mid);
+    }
+
+    .cart-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-header-title {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    .cart-count-pill {
+      background: var(--red);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+    }
+
+    .cart-close-btn {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--grey-text);
+      border-radius: 50%;
+      transition: color var(--transition), background var(--transition);
+    }
+
+    .cart-close-btn:hover {
+      color: var(--black);
+      background: var(--grey-light);
+    }
+
+    .cart-close-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 28px;
+    }
+
+    .cart-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      gap: 16px;
+      color: var(--grey-text);
+      text-align: center;
+    }
+
+    .cart-empty-icon {
+      width: 56px;
+      height: 56px;
+      border: 2px solid var(--grey-mid);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--grey-mid);
+    }
+
+    .cart-empty-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .cart-empty p {
+      font-size: 0.9rem;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      align-items: flex-start;
+      animation: slideInItem 0.25s ease-out;
+    }
+
+    @keyframes slideInItem {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .cart-item-image {
+      width: 68px;
+      height: 68px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-item-image svg {
+      width: 28px;
+      height: 28px;
+      opacity: 0.8;
+    }
+
+    .cart-item-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--black);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .cart-item-price {
+      font-size: 0.85rem;
+      color: var(--grey-text);
+      font-weight: 500;
+    }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-top: 10px;
+      border: 1px solid var(--grey-mid);
+      border-radius: 2px;
+      width: fit-content;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--black);
+      font-size: 1rem;
+      font-weight: 400;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .qty-btn:hover {
+      background: var(--grey-light);
+    }
+
+    .qty-btn svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.5;
+    }
+
+    .qty-value {
+      width: 32px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--black);
+      border-left: 1px solid var(--grey-mid);
+      border-right: 1px solid var(--grey-mid);
+      padding: 6px 4px;
+    }
+
+    .cart-item-remove {
+      color: rgba(0,0,0,0.25);
+      flex-shrink: 0;
+      padding: 4px;
+      transition: color var(--transition);
+      align-self: center;
+    }
+
+    .cart-item-remove:hover { color: var(--red); }
+
+    .cart-item-remove svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .cart-footer {
+      padding: 20px 28px 28px;
+      border-top: 1px solid var(--grey-mid);
+      background: #fafafa;
+    }
+
+    .cart-subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .cart-subtotal-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey-text);
+    }
+
+    .cart-subtotal-value {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    .cart-shipping-note {
+      font-size: 0.72rem;
+      color: var(--grey-text);
+      margin-bottom: 20px;
+    }
+
+    .checkout-btn {
+      display: block;
+      width: 100%;
+      padding: 18px;
+      background: var(--red);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-align: center;
+      border: none;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .checkout-btn:hover {
+      background: var(--red-dark);
+      transform: translateY(-1px);
+    }
+
+    .checkout-btn:disabled {
+      background: var(--grey-mid);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .continue-shopping-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--grey-text);
+      margin-top: 10px;
+      transition: color var(--transition);
+    }
+
+    .continue-shopping-btn:hover { color: var(--black); }
+
+    /* =========================================
+       TOAST NOTIFICATIONS
+    ========================================= */
+    .toast-container {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--black);
+      color: var(--white);
+      padding: 14px 22px;
+      border-radius: 3px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+      pointer-events: all;
+      animation: toastIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border-left: 3px solid var(--red);
+      white-space: nowrap;
+    }
+
+    .toast.toast-out {
+      animation: toastOut 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    .toast-icon {
+      width: 18px;
+      height: 18px;
+      background: var(--red);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .toast-icon svg {
+      width: 10px;
+      height: 10px;
+      stroke: white;
+      fill: none;
+      stroke-width: 2.5;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(-10px) scale(0.95); }
+    }
+
+    /* =========================================
+       RESPONSIVE
+    ========================================= */
+    @media (max-width: 1100px) {
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+      }
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+      .about-visual { height: 360px; }
+      .about-stats { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      :root { --nav-height: 64px; }
+
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+
+      .hero-title { font-size: clamp(2.2rem, 10vw, 4rem); }
+      .hero-actions { flex-direction: column; align-items: center; }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .about-visual { display: none; }
+      .about-stats { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+        border-radius: 3px;
+      }
+
+      .newsletter-input {
+        border-radius: 3px 3px 0 0;
+      }
+
+      .newsletter-submit {
+        border-radius: 0 0 3px 3px;
+        padding: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-scroll-hint { display: none; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* =========================================
+       SCROLL REVEAL ANIMATIONS
+    ========================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">
+          <!-- Golf ball on tee SVG logo mark -->
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Tee -->
+            <line x1="20" y1="28" x2="20" y2="38" stroke="#C9A84C" stroke-width="2" stroke-linecap="round"/>
+            <polygon points="14,28 26,28 22,34 18,34" fill="#C9A84C" opacity="0.8"/>
+            <!-- Golf ball -->
+            <circle cx="20" cy="18" r="10" fill="white"/>
+            <circle cx="20" cy="18" r="10" fill="none" stroke="rgba(0,0,0,0.1)" stroke-width="0.5"/>
+            <!-- Dimples -->
+            <circle cx="17" cy="15" r="1.2" fill="rgba(0,0,0,0.12)"/>
+            <circle cx="21" cy="14" r="1" fill="rgba(0,0,0,0.1)"/>
+            <circle cx="24" cy="16" r="1.1" fill="rgba(0,0,0,0.11)"/>
+            <circle cx="16" cy="19" r="1" fill="rgba(0,0,0,0.1)"/>
+            <circle cx="20" cy="20" r="1.2" fill="rgba(0,0,0,0.12)"/>
+            <circle cx="23" cy="21" r="1" fill="rgba(0,0,0,0.1)"/>
+            <circle cx="18" cy="22" r="1.1" fill="rgba(0,0,0,0.11)"/>
+            <!-- Red stripe accent on ball -->
+            <path d="M11.5 21.5 Q20 23 28.5 21.5" stroke="#C8102E" stroke-width="1" fill="none" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="nav-logo-text">
+          <span class="brand-name">The Postman's Par</span>
+          <span class="brand-sub">Est. 2024 · London</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#newsletter">Contact</a></li>
+      </ul>
+
+      <div style="display:flex; align-items:center; gap:4px;">
+        <button class="nav-cart-btn" id="cartToggleBtn" aria-label="Open cart">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <div class="nav-hamburger" id="hamburger" aria-label="Toggle menu" role="button" tabindex="0">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#hero" onclick="closeMobileMenu()">Home</a>
+    <a href="#shop" onclick="closeMobileMenu()">Shop</a>
+    <a href="#about" onclick="closeMobileMenu()">About</a>
+    <a href="#newsletter" onclick="closeMobileMenu()">Contact</a>
+  </div>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-texture"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">Premium Golf Apparel</div>
+      <h1 class="hero-title">
+        <span>The</span>
+        <span class="line-accent"> Postman's</span>
+        <span class="line-sub">Par.</span>
+      </h1>
+      <p class="hero-tagline">Play with purpose. Dress with intention. Every round, every look.</p>
+
+      <div class="hero-actions">
+        <a href="#shop" class="btn-primary">
+          Shop Now
+          <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#about" class="btn-secondary">
+          Our Story
+          <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" fill="none" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+
+    <div class="hero-arc"></div>
+  </section>
+
+  <!-- ============================================================
+       MARQUEE STRIP
+  ============================================================ -->
+  <div class="marquee-strip">
+    <div class="marquee-track" aria-hidden="true">
+      <span>Free Shipping Over £75</span><span class="dot">·</span>
+      <span>Premium Golf Apparel</span><span class="dot">·</span>
+      <span>Limited Edition Drops</span><span class="dot">·</span>
+      <span>Made for Everyday Golfers</span><span class="dot">·</span>
+      <span>Born on the Fairway</span><span class="dot">·</span>
+      <span>Free Shipping Over £75</span><span class="dot">·</span>
+      <span>Premium Golf Apparel</span><span class="dot">·</span>
+      <span>Limited Edition Drops</span><span class="dot">·</span>
+      <span>Made for Everyday Golfers</span><span class="dot">·</span>
+      <span>Born on the Fairway</span><span class="dot">·</span>
+      <span>Free Shipping Over £75</span><span class="dot">·</span>
+      <span>Premium Golf Apparel</span><span class="dot">·</span>
+      <span>Limited Edition Drops</span><span class="dot">·</span>
+      <span>Made for Everyday Golfers</span><span class="dot">·</span>
+      <span>Born on the Fairway</span><span class="dot">·</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SHOP
+  ============================================================ -->
+  <section id="shop">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">The Collection</div>
+        <h2 class="section-title">Shop the <em>Range</em></h2>
+        <p class="section-subtitle">Carefully crafted pieces for the golfer who takes pride in every detail.</p>
+      </div>
+
+      <div class="product-grid">
+
+        <!-- Product 1: Signature Snapback Cap -->
+        <div class="product-card reveal reveal-delay-1">
+          <div class="product-image-wrap">
+            <div class="product-image-bg">
+              <div class="product-icon">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Cap shape -->
+                  <path d="M10 44 Q10 28 40 26 Q70 28 70 44" fill="white" opacity="0.9"/>
+                  <path d="M10 44 L14 48 Q40 52 66 48 L70 44" fill="rgba(255,255,255,0.7)"/>
+                  <!-- Brim -->
+                  <path d="M8 45 Q8 49 20 49 L14 45Z" fill="rgba(255,255,255,0.5)"/>
+                  <!-- Snapback adjuster -->
+                  <rect x="30" y="48" width="20" height="4" rx="1" fill="rgba(200,16,46,0.8)"/>
+                  <!-- Logo dot on cap -->
+                  <circle cx="40" cy="36" r="4" fill="#C8102E"/>
+                </svg>
+              </div>
+            </div>
+            <div class="product-badge">Bestseller</div>
+          </div>
+          <div class="product-info">
+            <div class="product-category">Headwear</div>
+            <div class="product-name">Signature Snapback Cap</div>
+            <div class="product-footer">
+              <div class="product-price">£29.99</div>
+              <button class="add-to-bag-btn" onclick="addToCart('Signature Snapback Cap', 29.99, this)">
+                <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                Add to Bag
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2: Tour Polo Shirt -->
+        <div class="product-card reveal reveal-delay-2">
+          <div class="product-image-wrap">
+            <div class="product-image-bg">
+              <div class="product-icon">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Polo shirt shape -->
+                  <path d="M28 18 L16 26 L14 44 L22 44 L22 62 L58 62 L58 44 L66 44 L64 26 L52 18" fill="rgba(200,16,46,0.85)"/>
+                  <!-- Collar -->
+                  <path d="M28 18 L36 22 L40 18 L44 22 L52 18 L40 30Z" fill="white" opacity="0.9"/>
+                  <!-- Placket -->
+                  <line x1="40" y1="22" x2="40" y2="40" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+                  <!-- Sleeve lines -->
+                  <line x1="14" y1="32" x2="22" y2="32" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                  <line x1="58" y1="32" x2="66" y2="32" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-category">Tops</div>
+            <div class="product-name">Tour Polo Shirt</div>
+            <div class="product-footer">
+              <div class="product-price">£49.99</div>
+              <button class="add-to-bag-btn" onclick="addToCart('Tour Polo Shirt', 49.99, this)">
+                <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                Add to Bag
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3: Performance Golf Glove -->
+        <div class="product-card reveal reveal-delay-3">
+          <div class="product-image-wrap">
+            <div class="product-image-bg">
+              <div class="product-icon">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Glove palm -->
+                  <path d="M24 52 L20 36 L20 26 Q20 22 24 22 Q28 22 28 26 L28 36" fill="rgba(255,255,255,0.85)"/>
+                  <!-- Fingers -->
+                  <rect x="28" y="20" width="8" height="18" rx="4" fill="rgba(255,255,255,0.85)"/>
+                  <rect x="37" y="18" width="8" height="20" rx="4" fill="rgba(255,255,255,0.85)"/>
+                  <rect x="46" y="20" width="8" height="18" rx="4" fill="rgba(255,255,255,0.85)"/>
+                  <!-- Thumb -->
+                  <path d="M24 30 Q18 28 16 34 Q16 40 22 40" fill="rgba(255,255,255,0.85)"/>
+                  <!-- Palm lower -->
+                  <path d="M24 38 L54 38 L56 54 L22 54Z" fill="rgba(255,255,255,0.85)"/>
+                  <!-- Strap -->
+                  <rect x="22" y="54" width="32" height="6" rx="2" fill="#C9A84C" opacity="0.9"/>
+                  <!-- Logo on glove -->
+                  <circle cx="38" cy="46" r="3" fill="#C8102E" opacity="0.7"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-category">Accessories</div>
+            <div class="product-name">Performance Golf Glove</div>
+            <div class="product-footer">
+              <div class="product-price">£19.99</div>
+              <button class="add-to-bag-btn" onclick="addToCart('Performance Golf Glove', 19.99, this)">
+                <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                Add to Bag
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4: Golf Bag Tag -->
+        <div class="product-card reveal reveal-delay-1">
+          <div class="product-image-wrap">
+            <div class="product-image-bg">
+              <div class="product-icon">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Bag tag shape -->
+                  <rect x="22" y="22" width="36" height="44" rx="4" fill="rgba(201,168,76,0.9)"/>
+                  <rect x="25" y="25" width="30" height="38" rx="3" fill="rgba(26,26,26,0.9)"/>
+                  <!-- Hole at top -->
+                  <circle cx="40" cy="18" r="4" fill="none" stroke="rgba(201,168,76,0.9)" stroke-width="2"/>
+                  <line x1="40" y1="22" x2="40" y2="25" stroke="rgba(201,168,76,0.9)" stroke-width="2"/>
+                  <!-- Text lines on tag -->
+                  <rect x="29" y="33" width="22" height="2" rx="1" fill="rgba(255,255,255,0.6)"/>
+                  <rect x="31" y="38" width="18" height="1.5" rx="0.75" fill="rgba(255,255,255,0.35)"/>
+                  <rect x="31" y="42" width="15" height="1.5" rx="0.75" fill="rgba(255,255,255,0.35)"/>
+                  <!-- Small logo mark -->
+                  <circle cx="40" cy="52" r="5" fill="rgba(200,16,46,0.8)"/>
+                  <circle cx="40" cy="52" r="2" fill="white"/>
+                </svg>
+              </div>
+            </div>
+            <div class="product-badge gold">New In</div>
+          </div>
+          <div class="product-info">
+            <div class="product-category">Accessories</div>
+            <div class="product-name">Postman's Par Golf Bag Tag</div>
+            <div class="product-footer">
+              <div class="product-price">£12.99</div>
+              <button class="add-to-bag-btn" onclick="addToCart(&quot;Postman\'s Par Golf Bag Tag&quot;, 12.99, this)">
+                <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                Add to Bag
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 5: Premium Golf Towel -->
+        <div class="product-card reveal reveal-delay-2">
+          <div class="product-image-wrap">
+            <div class="product-image-bg">
+              <div class="product-icon">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Towel folded shape -->
+                  <rect x="16" y="20" width="48" height="40" rx="3" fill="rgba(255,255,255,0.15)"/>
+                  <rect x="16" y="20" width="48" height="12" rx="3" fill="rgba(255,255,255,0.85)"/>
+                  <rect x="16" y="32" width="48" height="28" rx="0" fill="rgba(200,16,46,0.8)"/>
+                  <!-- Fold line details -->
+                  <line x1="16" y1="32" x2="64" y2="32" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
+                  <!-- Stripe pattern -->
+                  <rect x="16" y="40" width="48" height="4" fill="rgba(26,26,26,0.25)"/>
+                  <rect x="16" y="48" width="48" height="4" fill="rgba(26,26,26,0.25)"/>
+                  <!-- Carabiner clip at top -->
+                  <circle cx="40" cy="16" r="5" fill="none" stroke="#C9A84C" stroke-width="2"/>
+                  <line x1="40" y1="20" x2="40" y2="22" stroke="#C9A84C" stroke-width="2"/>
+                  <!-- PP monogram on towel -->
+                  <text x="33" y="29" font-family="serif" font-size="9" fill="rgba(26,26,26,0.6)" font-weight="bold">PP</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-category">Accessories</div>
+            <div class="product-name">Premium Golf Towel</div>
+            <div class="product-footer">
+              <div class="product-price">£24.99</div>
+              <button class="add-to-bag-btn" onclick="addToCart('Premium Golf Towel', 24.99, this)">
+                <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                Add to Bag
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 6: Limited Edition Hoodie -->
+        <div class="product-card reveal reveal-delay-3">
+          <div class="product-image-wrap">
+            <div class="product-image-bg">
+              <div class="product-icon">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Hoodie body -->
+                  <path d="M18 64 L14 32 L22 24 L30 28 L40 24 L50 28 L58 24 L66 32 L62 64Z" fill="rgba(255,255,255,0.15)"/>
+                  <!-- Hood -->
+                  <path d="M28 24 Q28 14 40 12 Q52 14 52 24 L44 28 L40 32 L36 28Z" fill="rgba(255,255,255,0.85)"/>
+                  <!-- Body fill -->
+                  <path d="M14 32 L22 28 L30 32 L30 64 L14 64Z" fill="rgba(255,255,255,0.7)"/>
+                  <path d="M66 32 L58 28 L50 32 L50 64 L66 64Z" fill="rgba(255,255,255,0.7)"/>
+                  <rect x="30" y="28" width="20" height="36" fill="rgba(255,255,255,0.85)"/>
+                  <!-- Pocket -->
+                  <rect x="30" y="46" width="20" height="12" rx="0" fill="rgba(0,0,0,0.08)"/>
+                  <!-- Zip -->
+                  <line x1="40" y1="30" x2="40" y2="58" stroke="rgba(201,168,76,0.7)" stroke-width="1.5"/>
+                  <!-- Cuff details -->
+                  <rect x="14" y="60" width="8" height="4" rx="1" fill="rgba(200,16,46,0.6)"/>
+                  <rect x="58" y="60" width="8" height="4" rx="1" fill="rgba(200,16,46,0.6)"/>
+                </svg>
+              </div>
+            </div>
+            <div class="product-badge">Limited</div>
+          </div>
+          <div class="product-info">
+            <div class="product-category">Outerwear</div>
+            <div class="product-name">Limited Edition Hoodie</div>
+            <div class="product-footer">
+              <div class="product-price">£64.99</div>
+              <button class="add-to-bag-btn" onclick="addToCart('Limited Edition Hoodie', 64.99, this)">
+                <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                Add to Bag
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /product-grid -->
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FEATURES STRIP
+  ============================================================ -->
+  <div class="features-strip">
+    <div class="section-container">
+      <div class="features-grid">
+        <div class="feature-item reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+          <div class="feature-label">Free Shipping Over £75</div>
+        </div>
+        <div class="feature-item reveal reveal-delay-1">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="feature-label">Ships from London, UK</div>
+        </div>
+        <div class="feature-item reveal reveal-delay-2">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <div class="feature-label">30-Day Returns</div>
+        </div>
+        <div class="feature-item reveal reveal-delay-3">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="feature-label">Premium Quality Guaranteed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ABOUT
+  ============================================================ -->
+  <section id="about">
+    <div class="section-container">
+      <div class="about-grid">
+        <div class="about-content">
+          <div class="section-header reveal">
+            <div class="section-eyebrow">Our Story</div>
+            <h2 class="section-title">Born on the fairway.<br><em>Built for everyone.</em></h2>
+          </div>
+          <div class="about-body reveal reveal-delay-1">
+            <p>The Postman's Par started with a simple idea: that golf deserved a brand with the same sharp edge and cultural weight as the best streetwear labels. No stuffiness. No stuffy club-house vibes. Just premium gear for golfers who play hard and look good doing it.</p>
+            <p>We take our name from the old postal routes that cut across the rolling countryside — routes that became fairways, and fairways that became home. Every piece we make carries that spirit: purposeful, well-crafted, and built to last.</p>
+            <p>Whether you're a scratch player or a weekend nine-holer, The Postman's Par is for you.</p>
+          </div>
+          <div class="about-stats reveal reveal-delay-2">
+            <div>
+              <div class="about-stat-num">6+</div>
+              <div class="about-stat-label">Product Lines</div>
+            </div>
+            <div>
+              <div class="about-stat-num">2K+</div>
+              <div class="about-stat-label">Happy Golfers</div>
+            </div>
+            <div>
+              <div class="about-stat-num">100%</div>
+              <div class="about-stat-label">Premium Grade</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-visual reveal reveal-delay-2">
+          <div class="about-card-main">
+            <div class="about-card-main-text">
+              <div class="big-quote">"Every round is a<br>chance to be better."</div>
+              <div class="quote-attr">— The Postman's Par</div>
+            </div>
+          </div>
+          <div class="about-card-accent">
+            <div class="about-card-accent-icon">
+              <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <!-- Golf flag on pole -->
+                <line x1="24" y1="8" x2="24" y2="40" stroke="rgba(255,255,255,0.9)" stroke-width="2" stroke-linecap="round"/>
+                <polygon points="24,8 38,14 24,20" fill="rgba(255,255,255,0.9)"/>
+                <ellipse cx="24" cy="40" rx="8" ry="3" fill="rgba(255,255,255,0.3)"/>
+              </svg>
+            </div>
+            <div class="about-card-accent-text">Par or bogey — play with pride</div>
+          </div>
+          <div class="about-card-line"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       NEWSLETTER
+  ============================================================ -->
+  <section id="newsletter">
+    <div class="section-container">
+      <div class="newsletter-inner reveal">
+        <div class="newsletter-eyebrow">Stay In The Loop</div>
+        <h2 class="newsletter-title">First to know.<br>First to the tee box.</h2>
+        <p class="newsletter-sub">New drops, exclusive offers, and early access — straight to your inbox. No spam, ever.</p>
+        <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+          <input class="newsletter-input" type="email" placeholder="Your email address" required id="newsletterEmail" />
+          <button type="submit" class="newsletter-submit">Subscribe</button>
+        </form>
+        <p class="newsletter-disclaimer">By subscribing you agree to receive marketing emails. Unsubscribe at any time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="section-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <div class="nav-logo-icon">
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="20" y1="28" x2="20" y2="38" stroke="#C9A84C" stroke-width="2" stroke-linecap="round"/>
+                <polygon points="14,28 26,28 22,34 18,34" fill="#C9A84C" opacity="0.8"/>
+                <circle cx="20" cy="18" r="10" fill="white"/>
+                <circle cx="17" cy="15" r="1.2" fill="rgba(0,0,0,0.12)"/>
+                <circle cx="21" cy="14" r="1" fill="rgba(0,0,0,0.1)"/>
+                <circle cx="24" cy="16" r="1.1" fill="rgba(0,0,0,0.11)"/>
+                <circle cx="16" cy="19" r="1" fill="rgba(0,0,0,0.1)"/>
+                <circle cx="20" cy="20" r="1.2" fill="rgba(0,0,0,0.12)"/>
+                <circle cx="23" cy="21" r="1" fill="rgba(0,0,0,0.1)"/>
+                <circle cx="18" cy="22" r="1.1" fill="rgba(0,0,0,0.11)"/>
+                <path d="M11.5 21.5 Q20 23 28.5 21.5" stroke="#C8102E" stroke-width="1" fill="none" opacity="0.5"/>
+              </svg>
+            </div>
+            <div class="nav-logo-text">
+              <span class="brand-name">The Postman's Par</span>
+              <span class="brand-sub">Est. 2024 · London</span>
+            </div>
+          </a>
+          <p class="footer-brand-desc">Premium golf apparel and accessories for the modern golfer. Crafted with purpose, worn with confidence.</p>
+          <div class="footer-social">
+            <!-- Instagram -->
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2" stroke-linecap="round"/></svg>
+            </a>
+            <!-- Twitter/X -->
+            <a href="#" class="social-link" aria-label="X / Twitter">
+              <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <!-- Facebook -->
+            <a href="#" class="social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">Shop</div>
+          <ul>
+            <li><a href="#shop">New Arrivals</a></li>
+            <li><a href="#shop">Headwear</a></li>
+            <li><a href="#shop">Tops & Polos</a></li>
+            <li><a href="#shop">Accessories</a></li>
+            <li><a href="#shop">Outerwear</a></li>
+            <li><a href="#shop">Sale</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">Info</div>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#">Sizing Guide</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Stockists</a></li>
+            <li><a href="#newsletter">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">Help</div>
+          <ul>
+            <li><a href="#">Delivery Info</a></li>
+            <li><a href="#">Returns Policy</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Order Tracking</a></li>
+            <li><a href="#">Gift Cards</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copyright">© 2024 The Postman's Par Ltd. All rights reserved. Registered in England & Wales.</div>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       CART DRAWER
+  ============================================================ -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <div class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div class="cart-header">
+      <div class="cart-header-left">
+        <div class="cart-header-title">Your Bag</div>
+        <span class="cart-count-pill" id="cartCountPill">0</span>
+      </div>
+      <button class="cart-close-btn" onclick="closeCart()" aria-label="Close cart">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <div class="cart-empty-icon">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        </div>
+        <p>Your bag is empty</p>
+        <p style="font-size:0.8rem; opacity:0.6">Add some items to get started</p>
+      </div>
+    </div>
+
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-subtotal-row">
+        <div class="cart-subtotal-label">Subtotal</div>
+        <div class="cart-subtotal-value" id="cartTotal">£0.00</div>
+      </div>
+      <div class="cart-shipping-note">Shipping calculated at checkout. Free over £75.</div>
+      <button class="checkout-btn" id="checkoutBtn" disabled onclick="handleCheckout()">Proceed to Checkout</button>
+      <button class="continue-shopping-btn" onclick="closeCart()">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       TOAST CONTAINER
+  ============================================================ -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    // ============================================================
+    // CART STATE
+    // ============================================================
+    let cart = [];
+
+    const productColors = {
+      'Signature Snapback Cap': ['#1a1a1a', '#2d0a12'],
+      'Tour Polo Shirt': ['#f0f0f0', '#ddd'],
+      'Performance Golf Glove': ['#0f2a1a', '#1a4a2a'],
+      "Postman's Par Golf Bag Tag": ['#1a1a1a', '#3a2a0a'],
+      'Premium Golf Towel': ['#0a1a2a', '#1a3a5a'],
+      'Limited Edition Hoodie': ['#0d0d0d', '#222'],
+    };
+
+    function addToCart(name, price, btn) {
+      const existing = cart.find(i => i.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        const colors = productColors[name] || ['#1a1a1a', '#333'];
+        cart.push({ id: Date.now(), name, price, qty: 1, colors });
+      }
+      updateCart();
+      renderCartItems();
+      showToast(`${name} added to bag`);
+
+      // Button feedback
+      const origText = btn.innerHTML;
+      btn.innerHTML = `
+        <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2.5">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        Added!
+      `;
+      btn.style.background = '#1a7a3a';
+      btn.style.borderColor = '#1a7a3a';
+      setTimeout(() => {
+        btn.innerHTML = origText;
+        btn.style.background = '';
+        btn.style.borderColor = '';
+      }, 1400);
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(i => i.id !== id);
+      updateCart();
+      renderCartItems();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty = Math.max(1, item.qty + delta);
+      updateCart();
+      renderCartItems();
+    }
+
+    function updateCart() {
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+
+      // Badge
+      const badge = document.getElementById('cartBadge');
+      badge.textContent = count;
+      badge.classList.toggle('visible', count > 0);
+
+      // Pill
+      document.getElementById('cartCountPill').textContent = count;
+
+      // Total
+      document.getElementById('cartTotal').textContent = `£${total.toFixed(2)}`;
+
+      // Checkout button
+      document.getElementById('checkoutBtn').disabled = cart.length === 0;
+    }
+
+    function renderCartItems() {
+      const container = document.getElementById('cartItems');
+      const empty = document.getElementById('cartEmpty');
+
+      // Remove existing cart items (not the empty message)
+      [...container.querySelectorAll('.cart-item')].forEach(el => el.remove());
+
+      if (cart.length === 0) {
+        empty.style.display = 'flex';
+        return;
+      }
+
+      empty.style.display = 'none';
+
+      cart.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'cart-item';
+        el.dataset.id = item.id;
+        el.innerHTML = `
+          <div class="cart-item-image" style="background: linear-gradient(135deg, ${item.colors[0]}, ${item.colors[1]});">
+            <svg viewBox="0 0 24 24" stroke="rgba(255,255,255,0.7)" fill="none" stroke-width="1.5">
+              <circle cx="12" cy="8" r="5"/>
+              <line x1="12" y1="13" x2="12" y2="20"/>
+              <polygon points="8,17 16,17 14,20 10,20"/>
+            </svg>
+          </div>
+          <div class="cart-item-details">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-price">£${item.price.toFixed(2)} each</div>
+            <div class="cart-item-controls">
+              <button class="qty-btn" onclick="changeQty(${item.id}, -1)" aria-label="Decrease quantity">
+                <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <span class="qty-value">${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${item.id}, 1)" aria-label="Increase quantity">
+                <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+          </div>
+          <button class="cart-item-remove" onclick="removeFromCart(${item.id})" aria-label="Remove item">
+            <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>
+          </button>
+        `;
+        container.appendChild(el);
+      });
+    }
+
+    function openCart() {
+      document.getElementById('cartOverlay').classList.add('open');
+      document.getElementById('cartDrawer').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      document.getElementById('cartOverlay').classList.remove('open');
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('cartToggleBtn').addEventListener('click', () => {
+      const drawer = document.getElementById('cartDrawer');
+      if (drawer.classList.contains('open')) {
+        closeCart();
+      } else {
+        openCart();
+      }
+    });
+
+    function handleCheckout() {
+      showToast('Checkout coming soon — stay tuned! 🏌️');
+    }
+
+    // ============================================================
+    // TOAST NOTIFICATIONS
+    // ============================================================
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `
+        <div class="toast-icon">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        ${message}
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.add('toast-out');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // ============================================================
+    // NAVIGATION — SCROLL BEHAVIOUR
+    // ============================================================
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // ============================================================
+    // HAMBURGER MENU
+    // ============================================================
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    function closeMobileMenu() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // Close menu on outside click
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+        closeMobileMenu();
+      }
+    });
+
+    // ============================================================
+    // KEYBOARD CLOSE CART
+    // ============================================================
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeCart();
+        closeMobileMenu();
+      }
+    });
+
+    // ============================================================
+    // NEWSLETTER
+    // ============================================================
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('newsletterEmail').value;
+      showToast(`Thanks! ${email} has been subscribed ✉️`);
+      document.getElementById('newsletterEmail').value = '';
+    }
+
+    // ============================================================
+    // SCROLL REVEAL
+    // ============================================================
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ============================================================
+    // SMOOTH SCROLL FOR ANCHOR LINKS
+    // ============================================================
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (href === '#') return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height'));
+          const top = target.getBoundingClientRect().top + window.scrollY - navH;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // ============================================================
+    // INITIAL RENDER
+    // ============================================================
+    renderCartItems();
+    updateCart();
+  </script>
+
+</body>
+</html>
